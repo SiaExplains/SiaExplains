@@ -1,0 +1,51 @@
+---
+title: "Lifous: what a connected AI assistant can read and change"
+description: "Lifous can be connected to Claude, ChatGPT or Cursor. What the assistant can do since 27 December 2026, how to set it up, and what it cannot reach."
+date: "2026-12-29"
+tags: ["lifous", "product-notes", "mcp", "ai-assistants"]
+---
+
+[Lifous](https://www.lifous.com) is a planner with habits, notes, flashcards and a focus timer. It can be connected to an AI assistant such as Claude or ChatGPT, which can then read and change what is in the account when asked. An update on 27 December 2026 added several things the assistant can do. The connector is for people who already use an assistant and want it to work with their own to-do list.
+
+## What the 27 December update added
+
+According to the Lifous "What's new" page, a connected assistant can now:
+
+- search tasks, notes, goals and habits at once
+- move and reorder tasks
+- read habit trends
+- import flashcards
+- look back at past focus sessions
+
+The public tool list describes how each one works. Moving tasks takes several at a time and puts them in one Planner column: List, This Week, Today or Done. Habit trends cover 7 days, 31 days, 26 weeks or 12 months. A flashcard import takes one card per line, with the front, a tab and then the back.
+
+An assistant that was connected before the update may not see the new tools, because apps keep the tool list from the day the connector was added. Disconnecting Lifous in the assistant and connecting it again loads the current list.
+
+## How to connect Claude
+
+The connection uses MCP (Model Context Protocol), a standard way for assistants to call outside tools. In Claude.ai or the Claude desktop app, the Lifous docs give these steps:
+
+1. Go to **Customize → Connectors** and press **Add custom connector**.
+2. Enter `Lifous` as the name and `https://www.lifous.com/api/mcp` as the URL.
+3. If the dialog asks how to authenticate, choose **Sign in now**. If it asks about the OAuth client, choose **Use Claude’s published identity**.
+4. Press **Add**. A Lifous page opens in a popup and says what Claude wants to do. Press **Allow**.
+5. In a chat, switch the connector on under the **+** menu and ask "List my to-dos".
+
+ChatGPT and Claude Code use the same address and the same sign-in page, and the docs have separate steps for each. Cursor and scripts use an API key instead, made in **Settings → Integrations → API keys**.
+
+## Limits and what stays private
+
+The connector works on every plan, with different quotas. On 29 December 2026 the docs list 20 requests a minute and 200 a day for Free, and 120 a minute and 20,000 a day for Pro and Max. A long conversation can use up the Free quota. Focus reports for a month or a year need a paid plan.
+
+The Journal and messages stay out of the assistant's reach. An API key cannot change the account's password or email, manage billing or make other keys.
+
+Some deletions are permanent. A deleted task, goal or flashcard deck is gone for good, while a deleted note goes to Recently Deleted and can be restored for 30 days. Lifous tells the assistant to ask before deleting anything.
+
+Connected apps are listed in **Settings → Integrations → Connected apps**, with the time each one last called. **Disconnect** there ends the access at once.
+
+## Links
+
+- [Connect an AI assistant to Lifous](https://www.lifous.com/docs/mcp)
+- [The full list of MCP tools](https://www.lifous.com/docs/tools)
+- [Limits, errors and safety](https://www.lifous.com/docs/limits)
+- [What's new in Lifous](https://www.lifous.com/updates)
