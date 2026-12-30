@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3 — 2026-12-30
+
+### Added
+- Blog post: "Emojar: converting Sony ARW photos to JPG or PNG in the browser".
+
 ## 0.8.2 — 2026-12-29
 
 ### Added
