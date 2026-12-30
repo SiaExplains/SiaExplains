@@ -1,0 +1,44 @@
+---
+title: "Emojar: converting Sony ARW photos to JPG or PNG in the browser"
+description: "Emojar's ARW Converter turns Sony RAW photos into JPG or PNG inside the browser. The post covers the steps, the options and the limits."
+date: "2026-12-30"
+tags: ["emojar", "product-notes", "image-tools", "raw-photos"]
+---
+
+[Emojar](https://emojar.com) is a collection of free online tools that run in the browser. One of its image tools, the ARW Converter, turns Sony RAW photos into JPG or PNG files. It is for people who have `.ARW` files from a Sony camera and need pictures in a common format. Emojar's public changelog dates the tool to 22 October 2026.
+
+## What the converter does with an ARW file
+
+ARW is the RAW format of Sony's Alpha, RX and ZV cameras. The file holds what the sensor recorded, with one brightness value per pixel behind a red, green or blue filter. A converter has to work out the full colour of each pixel, then apply white balance and gamma, before there is a normal picture to look at.
+
+Emojar does this with LibRaw, an open-source RAW decoder, compiled to WebAssembly so that it runs in the browser tab. The photos are not uploaded. The decoder is about 1.5 MB and loads the first time a photo is converted. The output uses the sRGB colour space, at the camera's full resolution unless **Half size** is ticked.
+
+The tool also accepts `.SR2` and `.SRF` files from older Sony cameras.
+
+## How to convert a photo
+
+1. Open the ARW Converter and drop the photos on the box, or press **Browse…**.
+2. Under **Convert to**, pick JPG or PNG. JPG is for sharing and uploading. PNG is lossless and meant for further editing.
+3. For JPG, set **JPG quality**. It starts at 92% and goes from 60% to 100%.
+4. Leave **White balance** on **As shot (camera setting)**, or change it to **Auto (calculated from the photo)**.
+5. Move **Brightness** if the picture needs it. The range is 0.5× to 2×.
+6. Press **Convert photos to JPG** (or **Convert photos to PNG**), then download the photos one by one or together as a ZIP.
+
+For a 24-megapixel photo, the tool page gives 6 to 10 MB as typical for a JPG at 92% quality and 50 to 60 MB for a PNG.
+
+## Limits to know before converting
+
+Decoding a 24-megapixel photo needs several hundred MB of memory, and a 61-megapixel one more than 1 GB, according to the tool page. On phones it recommends **Half size**, which produces a picture with a quarter of the pixels.
+
+The result can look flatter than the JPG from the camera. Sony cameras apply their own contrast, saturation, sharpening and lens corrections, and the converter uses LibRaw's neutral settings instead.
+
+A file from a very new camera may not decode. In that case the tool uses the JPEG preview stored inside the ARW file and labels the result as such.
+
+The new file contains no EXIF data. Camera, ISO, shutter speed and aperture appear next to each result on the page, but they are not saved in the JPG or PNG. Location data is dropped too, so keep the original ARW file if those details matter.
+
+## Links
+
+- [ARW Converter](https://emojar.com/online-tool/image-tools/arw-converter)
+- [ARW to JPG](https://emojar.com/online-tool/image-tools/arw-converter/arw-to-jpg)
+- [ARW to PNG](https://emojar.com/online-tool/image-tools/arw-converter/arw-to-png)
+- [Emojar's guide to ARW, JPG and PNG](https://emojar.com/blog/sony-arw-to-jpg-or-png-what-a-raw-converter-does)
