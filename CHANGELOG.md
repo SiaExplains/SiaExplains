@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4 — 2026-12-31
+
+### Added
+- Blog post: "WikiDigit: five tech stories from the last week of December 2026".
+
 ## 0.8.3 — 2026-12-30
 
 ### Added
