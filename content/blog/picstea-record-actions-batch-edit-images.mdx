@@ -1,0 +1,58 @@
+---
+title: "Picstea: recording an action and running it on up to 200 images"
+description: "Picstea can record a series of edits as an action and play it on up to 200 images at once. The steps, what gets recorded, and what doesn't."
+date: "2027-01-01"
+tags: ["picstea", "product-notes", "batch-processing", "photo-editing"]
+---
+
+[Picstea](https://www.picstea.com) is a free image editor that runs in the browser. Its Actions panel records a series of edits and plays them back on another image, and its Batch command plays them on a whole set of files. This is for anyone who has to make the same edit on many pictures, such as the same filter on every photo of a product. Picstea's public changelog dates both to 9 October 2026, in version 0.12.0.
+
+## What an action records
+
+An action is a saved list of editing steps. These operations are recorded:
+
+- filters, with their settings
+- adjustment layers, with the settings they have when recording stops
+- opacity, blend mode, and hiding or locking the selected layers
+- Select All, Deselect, Inverse, and Feather, Expand or Contract
+- Fill, Clear, New Layer, Duplicate Layer and New Fill Layer
+- Flip, Align and Crop to Selection
+
+Brush strokes, moves, transforms and text are left out. So are changes made in the Properties panel, apart from adjustment settings.
+
+## How to record and play an action
+
+1. Open an image, then open the **Actions** tab in the panel on the right, between Properties and Layers.
+2. Press **New…**, type a name and press **Record**.
+3. Make the edits. The panel shows that it is recording and counts the steps.
+4. Press **Stop**. Expanding the action lists its steps, and the × next to a step deletes it.
+5. Open another image, select the action and press **Play**.
+
+A played action is one step in the History panel, so a single Undo takes all of it back. If a step can't run, playback stops and Picstea says which step failed. The documentation gives Crop to Selection without a selection as an example.
+
+## How to run an action on many files
+
+1. Choose **File → Automate → Batch…**.
+2. Pick the action in the **Action** list.
+3. Add the images under **Files (up to 200)**. The file picker accepts PNG, JPEG, WebP, GIF, SVG, HEIC, TIFF, PDF, PSD, PSB and Picstea's own project files.
+4. Under **Save as**, choose PNG, JPEG or WebP.
+5. Press **Run**.
+
+Picstea opens each file, plays the action and adds the result to one ZIP file, which is saved at the end. Files that can't be opened or processed are skipped and listed. The work happens on the device: the images are not uploaded, and a batch does not store them in the browser.
+
+## Limits
+
+A batch can't resize images. Image Size can't be recorded in an action, and Picstea's image resizer page says to resize pictures one at a time for now.
+
+Camera RAW files such as DNG, CR2, NEF and ARW don't open in Picstea, so they have to be converted elsewhere first.
+
+If the files only need a different format, no action is needed. **File → Convert…** turns up to 200 files into PNG, JPEG or WebP without opening them as documents.
+
+Actions are stored in the browser where they were recorded. To use them on another computer, press **Export…** in the Actions panel, which saves all of them in a file called `picstea-actions.json`, and load that file there with **Import…**.
+
+## Links
+
+- [Picstea documentation: actions, batch processing, colours and history](https://www.picstea.com/docs/actions-batch-colours-and-history)
+- [Picstea documentation: file formats](https://www.picstea.com/docs/file-formats)
+- [Picstea image resizer](https://www.picstea.com/image-resizer)
+- [Picstea changelog on GitHub](https://github.com/SiaExplains/picstea/blob/main/CHANGELOG.md)
