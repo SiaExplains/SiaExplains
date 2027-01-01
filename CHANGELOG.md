@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.5 — 2027-01-01
+
+### Added
+- Blog post: "Picstea: recording an action and running it on up to 200 images".
+
 ## 0.8.4 — 2026-12-31
 
 ### Added
