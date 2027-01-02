@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.6 — 2027-01-02
+
+### Added
+- Blog post: "Lifous: seeing today's tasks and habits by area of life".
+
 ## 0.8.5 — 2027-01-01
 
 ### Added
